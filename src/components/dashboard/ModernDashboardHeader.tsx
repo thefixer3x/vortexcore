@@ -89,7 +89,7 @@ export const ModernDashboardHeader = ({
         <div className="flex flex-wrap gap-3">
           <NotificationCenter />
           <Button asChild size="sm" variant="outline" className="gap-2">
-            <Link to="/settings">
+            <Link to="/settings" aria-label="Settings">
               <Settings className="h-4 w-4" />
               <span className="hidden sm:inline">Settings</span>
             </Link>
