@@ -1,17 +1,15 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
   Plus,
-  CreditCard,
   Sparkles,
-  Bell,
   Settings,
   TrendingUp,
   Eye,
-  EyeOff,
-  Zap
+  EyeOff
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useSubscription } from "@/contexts/SubscriptionContext";
@@ -90,9 +88,11 @@ export const ModernDashboardHeader = ({
         {/* Action Buttons */}
         <div className="flex flex-wrap gap-3">
           <NotificationCenter />
-          <Button size="sm" variant="outline" className="gap-2">
-            <Settings className="h-4 w-4" />
-            <span className="hidden sm:inline">Settings</span>
+          <Button asChild size="sm" variant="outline" className="gap-2">
+            <Link to="/settings" aria-label="Settings">
+              <Settings className="h-4 w-4" />
+              <span className="hidden sm:inline">Settings</span>
+            </Link>
           </Button>
           <Button
             className="gap-2 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
@@ -104,59 +104,6 @@ export const ModernDashboardHeader = ({
           </Button>
         </div>
       </div>
-
-      {/* AI Insights Card */}
-      <Card className="border-0 bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 dark:from-blue-950/20 dark:via-purple-950/20 dark:to-pink-950/20">
-        <CardContent className="p-6">
-          <div className="flex items-start justify-between mb-4">
-            <div className="flex items-center gap-2">
-              <div className="p-2 rounded-full bg-gradient-to-r from-blue-500 to-purple-500">
-                <Sparkles className="h-4 w-4 text-white" />
-              </div>
-              <div>
-                <h3 className="font-semibold">AI Financial Insights</h3>
-                <p className="text-sm text-muted-foreground">Powered by Claude AI</p>
-              </div>
-            </div>
-            <Badge variant="secondary" className="gap-1">
-              <Zap className="h-3 w-3" />
-              Live
-            </Badge>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="flex items-center gap-3 p-3 rounded-lg bg-white/50 dark:bg-black/20 backdrop-blur-sm">
-              <div className="p-2 rounded-full bg-green-100 dark:bg-green-900/20">
-                <TrendingUp className="h-4 w-4 text-green-600 dark:text-green-400" />
-              </div>
-              <div>
-                <p className="text-sm font-medium">Spending Down 12%</p>
-                <p className="text-xs text-muted-foreground">vs last month</p>
-              </div>
-            </div>
-            
-            <div className="flex items-center gap-3 p-3 rounded-lg bg-white/50 dark:bg-black/20 backdrop-blur-sm">
-              <div className="p-2 rounded-full bg-blue-100 dark:bg-blue-900/20">
-                <CreditCard className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-              </div>
-              <div>
-                <p className="text-sm font-medium">Save ₦2,400</p>
-                <p className="text-xs text-muted-foreground">on subscriptions</p>
-              </div>
-            </div>
-            
-            <div className="flex items-center gap-3 p-3 rounded-lg bg-white/50 dark:bg-black/20 backdrop-blur-sm">
-              <div className="p-2 rounded-full bg-purple-100 dark:bg-purple-900/20">
-                <Sparkles className="h-4 w-4 text-purple-600 dark:text-purple-400" />
-              </div>
-              <div>
-                <p className="text-sm font-medium">Investment Tip</p>
-                <p className="text-xs text-muted-foreground">Ready for you</p>
-              </div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
 
       {/* Balance Overview */}
       <Card className="border-0 bg-gradient-to-br from-gray-900 to-gray-800 dark:from-gray-800 dark:to-gray-900 text-white">
